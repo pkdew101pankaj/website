@@ -669,8 +669,8 @@
               <div id="store-video-controls" class="flex items-center gap-2">
                 <button type="button" id="store-video-play-btn"
                   class="px-3 py-1.5 rounded-lg bg-black/75 hover:bg-black text-white text-xs font-mono border border-white/20 backdrop-blur flex items-center gap-1.5 transition-all">
-                  <i data-lucide="pause" id="store-play-icon" class="w-3.5 h-3.5 text-amberBrand-accent"></i>
-                  <span id="store-play-text">Pause</span>
+                  <i data-lucide="play" id="store-play-icon" class="w-3.5 h-3.5 text-amberBrand-accent"></i>
+                  <span id="store-play-text">Play</span>
                 </button>
                 <button type="button" id="store-video-sound-btn"
                   class="px-3 py-1.5 rounded-lg bg-black/75 hover:bg-black text-white text-xs font-mono border border-white/20 backdrop-blur flex items-center gap-1.5 transition-all">
@@ -1761,7 +1761,7 @@
       const soundBtn = document.getElementById("store-video-sound-btn");
       const soundText = document.getElementById("store-sound-text");
 
-      setupAutoPlayVideo(heroVid);
+      setupAutoPlayVideo(heroVid); if (heroVid) heroVid.addEventListener("click", () => { if (heroVid.paused) heroVid.play().catch(() => {}); else heroVid.pause(); });
       setupAutoPlayVideo(storeVid);
 
       if (storeVid && playBtn) {
