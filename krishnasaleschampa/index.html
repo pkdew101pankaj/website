@@ -62,12 +62,12 @@
   </script>
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Shop Configuration File -->
-  <script src="shop-config.js"></script>
+  <script defer src="shop-config.js"></script>
   <!-- Master Formulations (124 Products) & Harmonizer Data -->
-  <script src="master-products.js"></script>
+  <script defer src="master-products.js"></script>
   <!-- Exact Catalogue & Harmonizer Stylesheet from Screen Recording -->
   <link rel="stylesheet" href="catalogue-style.css" />
 
@@ -516,8 +516,8 @@
             class="relative rounded-2xl overflow-hidden border border-white/15 bg-obsidian-850 shadow-2xl amber-glow group">
             <div class="aspect-[4/3] overflow-hidden relative bg-black">
               <video id="hero-store-video" src="assets/krishna-sales-storefront.mp4"
-                poster="assets/krishna-sales-storefront-poster.jpg" autoplay loop muted muted="muted" playsinline
-                webkit-playsinline x5-playsinline preload="auto" disablepictureinpicture
+                poster="assets/krishna-sales-storefront-poster.jpg" loop muted muted="muted" playsinline
+                webkit-playsinline x5-playsinline preload="none" disablepictureinpicture
                 controlslist="nodownload nofullscreen noremoteplayback"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                 <source src="assets/krishna-sales-storefront.mp4" type="video/mp4" />
@@ -636,8 +636,8 @@
           <div id="storefront-main-preview"
             class="relative rounded-2xl overflow-hidden border border-white/15 aspect-[16/10] bg-black group">
             <video id="store-preview-video" src="assets/krishna-sales-storefront.mp4"
-              poster="assets/krishna-sales-storefront-poster.jpg" autoplay loop muted muted="muted" playsinline
-              webkit-playsinline x5-playsinline preload="auto" disablepictureinpicture
+              poster="assets/krishna-sales-storefront-poster.jpg" loop muted muted="muted" playsinline
+              webkit-playsinline x5-playsinline preload="none" disablepictureinpicture
               controlslist="nodownload nofullscreen noremoteplayback" class="w-full h-full object-cover cursor-pointer">
               <source src="assets/krishna-sales-storefront.mp4" type="video/mp4" />
               <img src="assets/krishna-sales-storefront-poster.jpg" alt="Krishna Sales Showroom View"
@@ -648,7 +648,7 @@
               if (v) { v.defaultMuted = true; v.muted = true; v.volume = 0; v.playsInline = true; }
               }) ();
             </script>
-            <img id="store-preview-img" src="" alt="Krishna Sales Showroom View"
+            <img loading="lazy" decoding="async" id="store-preview-img" src="" alt="Krishna Sales Showroom View"
               class="w-full h-full object-cover transition-opacity duration-300 hidden" />
             <div
               class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent pointer-events-none">
@@ -1407,7 +1407,7 @@
         <div class="space-y-4">
           <div class="flex items-center space-x-3">
             <div class="w-10 h-10 rounded-lg overflow-hidden bg-white p-1 border border-white/20 shrink-0">
-              <img src="assets/krishna-sales-logo.jpg" alt="Krishna Sales" class="w-full h-full object-contain" />
+              <img loading="lazy" decoding="async" src="assets/krishna-sales-logo.jpg" alt="Krishna Sales" class="w-full h-full object-contain" />
             </div>
             <span id="footer-brand" class="font-display text-xl text-white tracking-wider">KRISHNA SALES</span>
           </div>
@@ -1499,7 +1499,7 @@
       </button>
 
       <div class="aspect-video relative overflow-hidden bg-obsidian-950 flex items-center justify-center p-4">
-        <img id="modal-img" src="" alt="Product" class="max-h-full max-w-full object-contain" />
+        <img loading="lazy" decoding="async" id="modal-img" src="" alt="Product" class="max-h-full max-w-full object-contain" />
         <div
           class="absolute inset-0 bg-gradient-to-t from-obsidian-850 via-transparent to-transparent pointer-events-none">
         </div>
@@ -1709,7 +1709,7 @@
         video.setAttribute("muted", "");
         video.setAttribute("playsinline", "");
         video.setAttribute("webkit-playsinline", "");
-        video.setAttribute("autoplay", "");
+        video.removeAttribute("autoplay"); video.preload = "none";
         video.setAttribute("loop", "");
 
         const tryPlay = () => {
@@ -1719,16 +1719,16 @@
           if (p !== undefined) p.catch(() => { });
         };
 
-        tryPlay();
-        video.addEventListener("loadedmetadata", tryPlay);
-        video.addEventListener("loadeddata", tryPlay);
-        video.addEventListener("canplay", tryPlay);
-        video.addEventListener("canplaythrough", tryPlay);
-        document.addEventListener("visibilitychange", () => { if (!document.hidden) tryPlay(); });
+        /* lazy: play only when visible or clicked */
+        /* lazy: no eager loadedmetadata play */
+        /* lazy: no eager loadeddata play */
+        /* lazy: no eager canplay play */
+        /* lazy: no eager canplaythrough play */
+        /* lazy: no visibilitychange eager play */
 
         if ("IntersectionObserver" in window) {
           const obs = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) tryPlay(); });
+            entries.forEach(entry => { if (entry.isIntersecting) tryPlay(); else if (!video.paused) video.pause(); });
           }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1.0], rootMargin: "150px 0px 150px 0px" });
           obs.observe(video);
         }
@@ -1740,11 +1740,11 @@
           if (isVisible && video.paused) tryPlay();
         };
 
-        window.addEventListener("scroll", checkVisibilityAndPlay, { passive: true });
-        window.addEventListener("touchmove", checkVisibilityAndPlay, { passive: true });
-        window.addEventListener("wheel", checkVisibilityAndPlay, { passive: true });
-        window.addEventListener("resize", checkVisibilityAndPlay, { passive: true });
-        checkVisibilityAndPlay();
+        /* lazy: IntersectionObserver only */
+        /* lazy: no touchmove play check */
+        /* lazy: no wheel play check */
+        /* lazy: no resize play check */
+        /* lazy: no eager visibility check */
       };
 
       const heroVid = document.getElementById("hero-store-video");
@@ -1797,7 +1797,7 @@
       if (storeThumbnails && gallery.length > 0) {
         storeThumbnails.innerHTML = gallery.map((item, idx) => `
           <button class="store-thumb-btn rounded-xl overflow-hidden aspect-[4/3] border-2 transition-all relative ${idx === 0 ? 'border-amberBrand-accent ring-2 ring-amberBrand-accent/30' : 'border-white/10 opacity-70 hover:opacity-100'}" data-index="${idx}">
-            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
           </button>
         `).join("");
 
@@ -2125,7 +2125,7 @@
 
               <!-- Product Image Showcase with Fallback -->
               <div class="aspect-[4/3] p-4 flex items-center justify-center relative overflow-hidden">
-                <img src="${p.imageUrl}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80';" />
+                <img loading="lazy" decoding="async" src="${p.imageUrl}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80';" />
               </div>
 
               <!-- Color Accent Bar -->
@@ -2282,7 +2282,7 @@
           compareModalGrid.innerHTML = selectedList.map(p => `
             <div class="bg-obsidian-900 rounded-xl border border-white/10 p-5 space-y-4">
               <div class="aspect-square p-4 flex items-center justify-center bg-obsidian-950 rounded-lg">
-                <img src="${p.imageUrl}" alt="${p.name}" class="max-h-full max-w-full object-contain" />
+                <img loading="lazy" decoding="async" src="${p.imageUrl}" alt="${p.name}" class="max-h-full max-w-full object-contain" />
               </div>
               <div>
                 <span class="text-[10px] font-mono text-amberBrand-accent uppercase">${p.category}</span>
@@ -2517,7 +2517,7 @@
         ideasGrid.innerHTML = C.ideas.map(i => `
           <div class="glass-card rounded-2xl overflow-hidden group">
             <div class="aspect-[4/3] overflow-hidden relative">
-              <img src="${i.image}" alt="${i.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img loading="lazy" decoding="async" src="${i.image}" alt="${i.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
               <span class="absolute top-3 right-3 bg-obsidian-950/80 px-2 py-0.5 rounded text-[10px] font-mono text-stone-300 border border-white/10">
                 ${i.room}
