@@ -12,7 +12,7 @@
   <link rel="icon" type="image/jpeg" href="assets/krishna-sales-logo.jpg" />
 
   <!-- Google Fonts: Bebas Neue, DM Sans, DM Mono, Playfair Display -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /> <link rel="preconnect" href="https://kumarhardware.vercel.app" /> <link rel="dns-prefetch" href="https://kumarhardware.vercel.app" /> <link rel="preload" as="image" href="assets/krishna-sales-storefront-poster.jpg" fetchpriority="high" /> <style>#products-grid img,#ideas-grid img,.store-thumb-btn img{background:#222624}</style>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
@@ -521,7 +521,7 @@
                 controlslist="nodownload nofullscreen noremoteplayback"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                 <source src="assets/krishna-sales-storefront.mp4" type="video/mp4" />
-                <img src="assets/krishna-sales-storefront-poster.jpg" alt="Krishna Sales Champa Storefront"
+                <img loading="eager" fetchpriority="high" decoding="async" width="1280" height="720" src="assets/krishna-sales-storefront-poster.jpg" alt="Krishna Sales Champa Storefront"
                   class="w-full h-full object-cover" />
               </video>
               <script>
@@ -2098,7 +2098,7 @@
         }
 
         // Render Cards (matching user video)
-        productsGrid.innerHTML = pageItems.map(p => {
+        productsGrid.innerHTML = pageItems.map((p, idx) => {
           const isFav = favouritesSet.has(p.slug);
           const isCompare = compareSet.has(p.slug);
 
@@ -2124,8 +2124,8 @@
               </div>
 
               <!-- Product Image Showcase with Fallback -->
-              <div class="aspect-[4/3] p-4 flex items-center justify-center relative overflow-hidden">
-                <img loading="lazy" decoding="async" src="${p.imageUrl}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80';" />
+              <div class="aspect-[4/3] p-4 bg-[#222624] flex items-center justify-center relative overflow-hidden">
+                <img loading="eager" fetchpriority="${idx < 4 ? 'high' : 'low'}" decoding="async" width="400" height="300" src="${p.imageUrl}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80';" />
               </div>
 
               <!-- Color Accent Bar -->
@@ -2279,10 +2279,10 @@
           const selectedList = masterProducts.filter(p => compareSet.has(p.slug));
           if (selectedList.length === 0) return;
 
-          compareModalGrid.innerHTML = selectedList.map(p => `
+          compareModalGrid.innerHTML = selectedList.map((p, idx) => `
             <div class="bg-obsidian-900 rounded-xl border border-white/10 p-5 space-y-4">
               <div class="aspect-square p-4 flex items-center justify-center bg-obsidian-950 rounded-lg">
-                <img loading="lazy" decoding="async" src="${p.imageUrl}" alt="${p.name}" class="max-h-full max-w-full object-contain" />
+                <img loading="eager" fetchpriority="${idx < 4 ? 'high' : 'low'}" decoding="async" width="400" height="300" src="${p.imageUrl}" alt="${p.name}" class="max-h-full max-w-full object-contain" />
               </div>
               <div>
                 <span class="text-[10px] font-mono text-amberBrand-accent uppercase">${p.category}</span>
